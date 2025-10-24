@@ -1,0 +1,29 @@
+services:
+  gtfs-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gtfs-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MBTA_ALERTS_URL=https://cdn.mbta.com/realtime/Alerts.pb
+      - MBTA_TRIP_UPDATES_URL=https://cdn.mbta.com/realtime/TripUpdates.pb
+      - MBTA_VEHICLE_POSITIONS_URL=https://cdn.mbta.com/realtime/VehiclePositions.pb
+      - MBTA_GTFS_URL=https://cdn.mbta.com/MBTA_GTFS.zip
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - gtfs-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  gtfs-network:
+    driver: bridge
+

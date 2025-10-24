@@ -1,0 +1,42 @@
+# Dependências
+node_modules/
+npm-debug.log
+# package-lock.json (necessário para npm ci)
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.*.local
+
+# Documentação (não necessária na imagem)
+README.md
+EXEMPLOS.md
+QUICKSTART.md
+*.md
+
+# Git
+.git/
+.gitignore
+
+# Scripts de teste (opcional na produção)
+test-api.sh
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Arquivos temporários
+tmp/
+temp/
+
